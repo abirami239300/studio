@@ -4,7 +4,7 @@ import { useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import * as z from "zod";
-import { DollarSign, Percent, Calendar, RefreshCw } from "lucide-react";
+import { IndianRupee, Percent, Calendar, RefreshCw } from "lucide-react";
 import { PieChart, Pie, Cell, ResponsiveContainer, Legend, Tooltip } from "recharts";
 
 import { Button } from "@/components/ui/button";
@@ -125,7 +125,7 @@ export function FdCalculator() {
                     <FormItem>
                       <FormLabel>FD Amount</FormLabel>
                       <div className="relative">
-                        <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                        <IndianRupee className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                         <FormControl>
                           <Input type="number" placeholder="100,000" className="pl-9" {...field} />
                         </FormControl>
