@@ -198,7 +198,7 @@ export function FdCalculator() {
                                 </SelectItem>
                               ))}
                             </SelectContent>
-                          </Select>
+                          </ISelect>
                        </div>
                       <FormMessage />
                     </FormItem>
@@ -209,7 +209,7 @@ export function FdCalculator() {
                   <Button type="submit" className="w-full font-semibold">
                     Calculate
                   </Button>
-                  <Button type="button" variant="outline" onClick={handleReset} className="w-full font-semibold">
+                  <Button type="button" variant="secondary" onClick={handleReset} className="w-full font-semibold">
                     Reset
                   </Button>
                 </div>
