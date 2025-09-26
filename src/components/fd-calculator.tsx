@@ -198,7 +198,7 @@ export function FdCalculator() {
                                 </SelectItem>
                               ))}
                             </SelectContent>
-                          </ISelect>
+                          </Select>
                        </div>
                       <FormMessage />
                     </FormItem>
