@@ -55,6 +55,13 @@ const compoundingFrequencies = [
   { label: "Monthly", value: 12 },
 ];
 
+const defaultFormValues = {
+  principal: 100000,
+  rate: 6.5,
+  period: 5,
+  compounding: 1,
+};
+
 const chartConfig = {
   principal: {
     label: "Principal",
@@ -69,12 +76,7 @@ export function FdCalculator() {
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
-    defaultValues: {
-      principal: 100000,
-      rate: 6.5,
-      period: 5,
-      compounding: 1,
-    },
+    defaultValues: defaultFormValues,
   });
 
   function onSubmit(values: z.infer<typeof formSchema>) {
@@ -92,6 +94,11 @@ export function FdCalculator() {
       maturity: maturityValue,
     });
   }
+  
+  const handleReset = () => {
+    form.reset(defaultFormValues);
+    setResult(null);
+  };
 
   const formatCurrency = (value: number) => {
     return new Intl.NumberFormat("en-IN", {
@@ -198,9 +205,14 @@ export function FdCalculator() {
                   )}
                 />
 
-                <Button type="submit" className="w-full font-semibold">
-                  Calculate
-                </Button>
+                <div className="grid grid-cols-2 gap-4 pt-2">
+                  <Button type="submit" className="w-full font-semibold">
+                    Calculate
+                  </Button>
+                  <Button type="button" variant="outline" onClick={handleReset} className="w-full font-semibold">
+                    Reset
+                  </Button>
+                </div>
               </form>
             </Form>
           </div>
