@@ -209,7 +209,7 @@ export function FdCalculator() {
                   <Button type="submit" className="w-full font-semibold">
                     Calculate
                   </Button>
-                  <Button type="button" onClick={handleReset} className="w-full font-semibold">
+                  <Button type="button" onClick={handleReset} variant="outline" className="w-full font-semibold">
                     Reset
                   </Button>
                 </div>
