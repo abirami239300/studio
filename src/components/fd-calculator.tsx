@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import * as z from "zod";
@@ -73,6 +73,11 @@ const chartConfig = {
 
 export function FdCalculator() {
   const [result, setResult] = useState<CalculationResult | null>(null);
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -113,6 +118,10 @@ export function FdCalculator() {
     { name: "Principal", value: result.principal, fill: "hsl(var(--chart-2))" },
     { name: "Interest", value: result.interest, fill: "hsl(var(--chart-1))" },
   ] : [];
+
+  if (!isClient) {
+    return null;
+  }
 
   return (
     <Card className="w-full shadow-lg">
@@ -209,7 +218,7 @@ export function FdCalculator() {
                   <Button type="submit" className="w-full font-semibold">
                     Calculate
                   </Button>
-                  <Button type="button" onClick={handleReset} variant="outline" className="w-full font-semibold">
+                  <Button type="button" onClick={handleReset} variant="default" className="w-full font-semibold">
                     Reset
                   </Button>
                 </div>
